@@ -7,7 +7,7 @@
   <meta name="description" content="Découvrez les six fermes partenaires de l’AMAP Les Pieds dans la Terre, près de Seloncourt.">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="page-producteurs">
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
   <header class="entete">
     <a class="logo" href="index.html" aria-label="Les Pieds dans la Terre, accueil"><img src="medias/logo-soleil.svg" alt="" width="24" height="24"><span>Les Pieds dans la Terre</span></a>
@@ -16,31 +16,31 @@
       <li><a href="producteurs.html" aria-current="page">Les producteurs</a></li><li><a href="l-amap.html">L’AMAP</a></li><li><a href="contact.html">Contact et adhésion</a></li><li><a href="mentions-legales.html">Mentions légales</a></li>
     </ul></nav>
   </header>
-  <main id="contenu" class="page">
-    <nav class="fil-ariane" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Les producteurs</span></nav>
+  <main id="contenu" class="page page--producteurs">
     <header class="introduction">
       <h1>Nos producteurs</h1>
-      <p>Chaque ferme est visitée par l’association avant la signature des contrats. Les prix sont fixés ensemble, producteurs et adhérents, une fois par an.</p>
+      <p>Six fermes, toutes à moins de 20 km de Seloncourt. Vous choisissez les contrats qui vous conviennent.</p>
     </header>
-    <form class="filtres" action="producteurs.html" method="get">
-      <fieldset>
-        <legend>Filtrer les producteurs</legend>
-        <label for="filtre-produit">Produit</label>
-        <select id="filtre-produit" name="produit"><option value="">Tous</option><option>Légumes</option><option>Fruits</option><option>Œufs</option><option>Pain</option><option>Fromage</option><option>Miel</option></select>
-        <label for="filtre-label">Label</label>
-        <select id="filtre-label" name="label"><option value="">Tous</option><option>Agriculture biologique</option><option>Nature &amp; Progrès</option><option>Sans label</option></select>
-        <button class="bouton bouton--primaire" type="submit">Filtrer</button>
-      </fieldset>
-    </form>
-    <p class="compteur">6 producteurs partenaires</p>
-    <ul class="cartes cartes--grille">
-      <li><article class="carte"><img src="medias/image-4.avif" alt="Un maraîcher transporte une cagette de légumes frais" loading="lazy"><div class="carte__contenu"><p class="niveau">Légumes</p><h2><a href="ferme-du-grand-jardin.html">La Ferme du Grand Jardin</a></h2><p class="info"><img src="medias/lieu.svg" alt="" width="16" height="16"> Bavans · 10 km</p><p class="info"><img src="medias/distinction.svg" alt="" width="16" height="16"> Agriculture biologique</p></div></article></li>
+    <section class="decouverte-producteurs" data-producteurs aria-label="Découvrir les producteurs" aria-roledescription="carrousel">
+      <ul id="liste-producteurs" class="cartes cartes--producteurs" data-producteurs-liste>
+      <li><article class="carte"><img src="medias/image.avif" alt="Une cagette de légumes de saison" loading="lazy"><div class="carte__contenu"><p class="niveau">Légumes</p><h2><a href="ferme-du-grand-jardin.html">La Ferme du Grand Jardin</a></h2><p class="info"><img src="medias/lieu.svg" alt="" width="16" height="16"> Bavans · 10 km</p><p class="info"><img src="medias/distinction.svg" alt="" width="16" height="16"> Agriculture biologique</p></div></article></li>
       <li><article class="carte"><img src="medias/image-2.avif" alt="Des cagettes remplies de pommes rouges dans un verger" loading="lazy"><div class="carte__contenu"><p class="niveau">Fruits</p><h2><a href="verger-des-cotes.html">Le Verger des Côtes</a></h2><p class="info"><img src="medias/lieu.svg" alt="" width="16" height="16"> Hérimoncourt · 4 km</p><p class="info"><img src="medias/distinction.svg" alt="" width="16" height="16"> Agriculture biologique</p></div></article></li>
       <li><article class="carte"><img src="medias/image-3.avif" alt="Deux poules en plein air dans un pré" loading="lazy"><div class="carte__contenu"><p class="niveau">Œufs</p><h2>Les Poules de Mélanie</h2><p class="info"><img src="medias/lieu.svg" alt="" width="16" height="16"> Abbévillers · 8 km</p><p class="info"><img src="medias/distinction.svg" alt="" width="16" height="16"> Plein air, sans label</p></div></article></li>
       <li><article class="carte"><img src="medias/item-4-le-fournil-de-joseph.avif" alt="Des pains de campagne cuits au four" loading="lazy"><div class="carte__contenu"><p class="niveau">Pain</p><h2>Le Fournil de Joseph</h2><p class="info"><img src="medias/lieu.svg" alt="" width="16" height="16"> Seloncourt · 1 km</p><p class="info"><img src="medias/distinction.svg" alt="" width="16" height="16"> Farines biologiques</p></div></article></li>
       <li><article class="carte"><img src="medias/item-5-la-fromagerie-des-pres-hauts.avif" alt="Des meules de fromage affinées" loading="lazy"><div class="carte__contenu"><p class="niveau">Fromage</p><h2>La Fromagerie des Prés-Hauts</h2><p class="info"><img src="medias/lieu.svg" alt="" width="16" height="16"> Blamont · 12 km</p><p class="info"><img src="medias/distinction.svg" alt="" width="16" height="16"> Lait cru, sans label</p></div></article></li>
       <li><article class="carte"><img src="medias/item-6-le-rucher-du-lomont.avif" alt="Du miel versé dans un pot" loading="lazy"><div class="carte__contenu"><p class="niveau">Miel</p><h2>Le Rucher du Lomont</h2><p class="info"><img src="medias/lieu.svg" alt="" width="16" height="16"> Pont-de-Roide · 15 km</p><p class="info"><img src="medias/distinction.svg" alt="" width="16" height="16"> Nature &amp; Progrès</p></div></article></li>
-    </ul>
+      </ul>
+      <nav class="producteurs-commandes" aria-label="Navigation des producteurs">
+        <button class="bouton bouton--primaire" type="button" data-producteur-precedent><img class="fleche-inversee" src="medias/fleche-clair.svg" alt="" width="24" height="24"> Précédent</button>
+        <button class="bouton bouton--primaire" type="button" data-producteur-suivant>Suivant <img src="medias/fleche-clair.svg" alt="" width="24" height="24"></button>
+      </nav>
+      <p class="compteur" data-producteur-compteur>6 producteurs à découvrir</p>
+      <p class="visuellement-cache" data-producteur-annonce aria-live="polite"></p>
+      <button class="bouton bouton--primaire bouton-tous-producteurs" type="button" aria-expanded="false" aria-controls="liste-producteurs" data-producteur-tout>
+        <span>Voir tous les producteurs</span>
+        <img src="medias/fleche-clair.svg" alt="" width="24" height="24">
+      </button>
+    </section>
   </main>
   <footer class="pied">
     <p class="logo"><img src="medias/logo-soleil-clair.svg" alt="" width="24" height="24"><span>Les Pieds dans la Terre</span></p>
@@ -48,5 +48,6 @@
     <nav aria-label="Pied de page"><ul><li><a href="producteurs.html">Les producteurs</a></li><li><a href="l-amap.html">L’AMAP</a></li><li><a href="contact.html">Contact et adhésion</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav>
     <p class="copyright">© 2027 Les Pieds dans la Terre — association loi 1901</p>
   </footer>
+  <script src="js/producteurs.js" defer></script>
 </body>
 </html>
