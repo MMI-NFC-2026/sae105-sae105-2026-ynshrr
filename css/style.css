@@ -55,6 +55,35 @@ body {
   color: var(--couleur-contraste);
   background: var(--couleur-surface);
 }
+.page-amap {
+  padding-inline: 6px;
+  background: var(--couleur-surface-secondaire);
+}
+.page-amap > .entete,
+.page-amap > .page,
+.page-amap > .pied {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.page-amap > .page {
+  padding-inline: 22px;
+  background: var(--couleur-surface);
+  gap: var(--espacement-16);
+}
+.page-amap > .page h1,
+.page-amap > .page h2 {
+  font-size: clamp(1.75rem, 10vw, 2.25rem);
+  line-height: 1.05;
+}
+.page-amap > .page > .introduction {
+  gap: var(--espacement-12);
+}
+.page-amap > .page > section:not(.video-a-propos):not(.contrats-saison) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacement-12);
+}
 
 h1, h2, h3, p, figure, blockquote { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -427,6 +456,118 @@ h3 {
 .page > .introduction > p {
   color: var(--couleur-texte);
 }
+.page-fiche-producteur > .entete {
+  height: 3.5rem;
+  padding-inline: var(--espacement-16);
+}
+.page-fiche-producteur .entete .logo {
+  gap: var(--espacement-8);
+  font-size: 1rem;
+}
+.page-fiche-producteur .entete .logo img,
+.page-fiche-producteur .bouton-menu img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.page-fiche-producteur .bouton-menu {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.page-fiche-producteur #menu {
+  inset-block-start: 3.5rem;
+}
+.page-fiche-producteur > .page {
+  gap: var(--espacement-16);
+  padding: var(--espacement-16) var(--espacement-16) var(--espacement-24);
+}
+.page-fiche-producteur .fil-ariane {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.page-fiche-producteur .fil-ariane > span[aria-hidden="true"] {
+  margin-inline: var(--espacement-4);
+}
+.page-fiche-producteur .fiche-producteur {
+  gap: var(--espacement-24);
+}
+.page-fiche-producteur .fiche-producteur > .introduction {
+  top: 4rem;
+  left: var(--espacement-16);
+  right: var(--espacement-16);
+  pointer-events: none;
+}
+.page-fiche-producteur .fiche-producteur > .introduction > p {
+  max-width: 13.75rem;
+}
+.page-fiche-producteur .photo-principale img {
+  height: auto;
+  aspect-ratio: 0.722;
+}
+.page-fiche-producteur .photo-principale::after {
+  height: auto;
+  aspect-ratio: 0.722;
+  background: linear-gradient(180deg, rgb(13 13 13 / 48%), rgb(13 13 13 / 12%));
+}
+.page-fiche-producteur .photo-principale figcaption {
+  margin-top: var(--espacement-16);
+  font-size: 0.75rem;
+}
+.page-fiche-producteur .infos-pratiques dl {
+  margin-bottom: 0;
+}
+.page-fiche-producteur .infos-pratiques {
+  line-height: 1.42;
+}
+.page-fiche-producteur .infos-pratiques dd {
+  font-size: var(--taille-14);
+}
+.page-fiche-producteur .fiche-producteur > .bouton {
+  align-self: flex-start;
+  min-height: 2.5625rem;
+  padding: var(--espacement-8) 0.875rem;
+  font-size: var(--taille-14);
+}
+.page-fiche-producteur .infos-pratiques + .bouton {
+  margin-top: -0.1875rem;
+}
+.page-fiche-producteur .fiche-producteur > section:not(.infos-pratiques) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacement-12);
+}
+.page-fiche-producteur .saisons {
+  font-size: var(--taille-14);
+}
+.page-fiche-producteur .saisons li {
+  position: relative;
+  display: block;
+  padding-left: 1.875rem;
+}
+.page-fiche-producteur .saisons li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.page-fiche-producteur .fiche-producteur > section > p {
+  font-size: var(--taille-14);
+}
+.page-fiche-producteur .galerie {
+  gap: var(--espacement-8);
+}
+.page-fiche-producteur .galerie img {
+  aspect-ratio: 1;
+}
+.page-fiche-producteur > .pied {
+  padding-inline: var(--espacement-16);
+  font-size: var(--taille-14);
+}
+.page-fiche-producteur > .pied .logo {
+  font-size: 1.5rem;
+}
+.page-fiche-producteur > .pied .copyright {
+  font-size: 0.75rem;
+}
 .decouverte-producteurs {
   display: flex;
   flex-direction: column;
@@ -440,6 +581,24 @@ h3 {
 .cartes--producteurs {
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
+}
+.decouverte-producteurs.is-ready:not(.is-expanded) .cartes--producteurs {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: var(--espacement-20);
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.decouverte-producteurs.is-ready:not(.is-expanded) .cartes--producteurs::-webkit-scrollbar {
+  display: none;
+}
+.decouverte-producteurs.is-ready:not(.is-expanded) .cartes--producteurs > li {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 .cartes--producteurs .carte > img {
   height: auto;
@@ -666,6 +825,67 @@ h3 {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+.fiche-producteur img[data-full-img] { cursor: zoom-in; }
+#lightbox {
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 3.5rem var(--espacement-16) var(--espacement-16);
+  overflow: visible;
+  border: 0;
+  background: var(--couleur-contraste);
+  color: var(--couleur-surface);
+}
+#lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacement-12);
+  animation: lightbox-open 200ms ease-out;
+}
+#lightbox::backdrop {
+  background: rgb(13 13 13 / 85%);
+}
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacement-8);
+  width: 100%;
+  margin: 0;
+}
+.lightbox__figure img {
+  display: block;
+  width: auto;
+  max-width: calc(100vw - 4rem);
+  height: auto;
+  max-height: calc(100dvh - 12rem);
+  object-fit: contain;
+}
+.lightbox__legende {
+  max-width: 100%;
+  color: var(--couleur-surface);
+  font-size: var(--taille-14);
+  text-align: center;
+}
+.lightbox__navigation {
+  display: flex;
+  justify-content: center;
+  gap: var(--espacement-12);
+}
+.lightbox__navigation .bouton {
+  justify-content: center;
+  min-width: 3rem;
+  padding-inline: var(--espacement-12);
+}
+.lightbox__fermer {
+  position: absolute;
+  top: var(--espacement-8);
+  right: var(--espacement-8);
+}
+@keyframes lightbox-open {
+  from { opacity: 0; transform: scale(0.97); }
+}
 .autre-producteur {
   width: 100%;
   max-width: 24rem;
@@ -678,12 +898,57 @@ h3 {
   overflow: hidden;
   border: 1px solid var(--couleur-contraste);
 }
+.video-carte__media {
+  position: relative;
+  background: var(--couleur-contraste);
+}
 .video-carte__lecteur {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--couleur-contraste);
-  object-fit: contain;
+  object-fit: cover;
+}
+.video-carte__bouton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--couleur-accent);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.video-carte__bouton svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--couleur-contraste);
+}
+.video-carte__bouton.is-playing::before {
+  content: "";
+  width: 0.875rem;
+  height: 1.125rem;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    var(--couleur-contraste) 0 0.3rem,
+    transparent 0.3rem 0.575rem,
+    var(--couleur-contraste) 0.575rem 0.875rem
+  );
+}
+.video-carte__bouton.is-playing svg {
+  display: none;
+}
+.video-carte__erreur:not(:empty) {
+  padding: var(--espacement-8);
+  color: var(--couleur-primaire);
+  font-size: var(--taille-14);
 }
 .video-carte__legende {
   display: flex;
@@ -709,9 +974,71 @@ h3 {
 .citation blockquote p {
   font-weight: 700;
 }
+.page-amap .citation blockquote p {
+  font-size: var(--taille-14);
+}
 .citation figcaption {
   color: var(--couleur-texte);
   font-size: var(--taille-14);
+}
+.page-amap > .page > .citation {
+  width: 100%;
+}
+.contrats-saison {
+  width: 100%;
+}
+.contrats {
+  margin-top: var(--espacement-8);
+  border: 1px solid var(--couleur-texte);
+}
+.contrat {
+  padding: var(--espacement-12);
+}
+.contrat + .contrat {
+  border-top: 1px solid var(--couleur-texte);
+}
+.contrat h3 {
+  font: 600 var(--taille-20) / 1.2 var(--police-titre);
+}
+.contrat > p {
+  margin-top: var(--espacement-4);
+  color: var(--couleur-texte);
+  font-size: var(--taille-14);
+}
+.contrat dl {
+  display: grid;
+  gap: var(--espacement-8);
+  margin: var(--espacement-12) 0 0;
+}
+.contrat dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacement-8);
+}
+.contrat dt {
+  color: var(--couleur-texte);
+  font-size: var(--taille-14);
+}
+.contrat dd {
+  margin: 0;
+}
+.tarif {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 2.25rem;
+  padding: var(--espacement-4) var(--espacement-8);
+  background: var(--couleur-accent);
+  font-size: var(--taille-14);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tarif--saison {
+  background: var(--couleur-primaire);
+  color: var(--couleur-surface);
+}
+.contrats-saison__paiement {
+  margin-top: var(--espacement-12);
 }
 .equipe,
 .partenaires {
@@ -722,29 +1049,63 @@ h3 {
 }
 .partenaires li {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: var(--espacement-8);
-  padding: var(--espacement-16);
+  padding: var(--espacement-12);
   background: var(--couleur-surface-secondaire);
   border: 1px solid var(--couleur-contraste);
+  border-radius: 0.375rem;
   font-weight: 700;
 }
 .partenaires img {
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  filter: invert(79%) sepia(97%) saturate(1249%) hue-rotate(2deg) brightness(101%) contrast(101%);
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.1875rem;
+  border-radius: 0.375rem;
+  background: var(--couleur-accent);
+}
+.partenaires li span {
+  font: 600 1.125rem / 1.2 var(--police-titre);
 }
 .equipe {
   grid-template-columns: 1fr;
 }
+.page-amap .equipe-section {
+  gap: var(--espacement-16);
+  margin-top: var(--espacement-8);
+}
+.page-amap .equipe {
+  row-gap: var(--espacement-24);
+}
+.page-amap .partenaires-section {
+  margin-top: var(--espacement-8);
+}
 .partenaires {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.page-amap .partenaires {
+  width: calc(100% - 6px);
+  row-gap: var(--espacement-20);
+}
+.page-amap .partenaires li {
+  gap: var(--espacement-12);
 }
 .equipe li {
   display: flex;
   flex-direction: column;
   gap: var(--espacement-4);
+}
+.equipe strong {
+  font: 600 1.125rem / 1.2 var(--police-titre);
+}
+.page-amap .pied .logo img,
+.page-amap .pied .coordonnees img {
+  filter: brightness(0) saturate(100%) invert(79%) sepia(97%) saturate(1249%) hue-rotate(2deg) brightness(101%) contrast(101%);
+}
+.page-amap .copyright {
+  font-size: clamp(0.625rem, 3.2vw, var(--taille-14));
 }
 .contact-grid {
   display: grid;
@@ -877,6 +1238,92 @@ h3 {
   list-style: disc;
 }
 
+html:has(body.page-mentions-legales) {
+  background: var(--couleur-surface-secondaire);
+}
+body.page-mentions-legales {
+  display: flow-root;
+  width: calc(100% - 2.5rem);
+  max-width: 48rem;
+  margin: 0.75rem auto;
+  background: var(--couleur-surface);
+}
+.page-mentions-legales .entete {
+  height: 3.875rem;
+  padding-inline: var(--espacement-20);
+}
+.page-mentions-legales .entete .logo {
+  gap: var(--espacement-8);
+  font-size: 1.125rem;
+}
+.page-mentions-legales .entete .logo img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.page-mentions-legales .bouton-menu {
+  width: 2rem;
+  height: 2rem;
+}
+.page-mentions-legales .bouton-menu img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.page-mentions-legales .page {
+  gap: var(--espacement-32);
+  padding: var(--espacement-20) 1.4375rem var(--espacement-32);
+}
+.page-mentions-legales .fil-ariane {
+  font-size: 0.75rem;
+}
+.page-mentions-legales .page h1 {
+  font-size: 2rem;
+}
+.page-mentions-legales .mentions {
+  gap: var(--espacement-24);
+}
+.page-mentions-legales .mentions section {
+  gap: var(--espacement-8);
+}
+.page-mentions-legales .mentions section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.page-mentions-legales .media-manquant {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.page-mentions-legales .credits-details summary {
+  cursor: pointer;
+}
+.page-mentions-legales > .pied {
+  gap: var(--espacement-24);
+  padding: 1.75rem var(--espacement-20) var(--espacement-20);
+  font-size: 0.875rem;
+}
+.page-mentions-legales > .pied .logo {
+  gap: var(--espacement-8);
+  font-size: 1.5rem;
+}
+.page-mentions-legales > .pied .logo img {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: invert(79%) sepia(97%) saturate(1249%) hue-rotate(2deg) brightness(101%) contrast(101%);
+}
+.page-mentions-legales > .pied .coordonnees {
+  gap: var(--espacement-16);
+}
+.page-mentions-legales > .pied .coordonnees img {
+  filter: invert(79%) sepia(97%) saturate(1249%) hue-rotate(2deg) brightness(101%) contrast(101%);
+}
+.page-mentions-legales > .pied nav ul {
+  gap: var(--espacement-16);
+}
+.page-mentions-legales > .pied .copyright {
+  font-size: 0.75rem;
+}
+
 /* ==========================================================
    Pied de page
    ========================================================== */
@@ -933,6 +1380,89 @@ h3 {
    Adaptations pour les écrans plus larges
    ========================================================== */
 @media (min-width: 48em) {
+  .page-amap .saut-mobile { display: none; }
+  .page-fiche-producteur > .entete {
+    height: var(--hauteur-entete);
+    padding-inline: clamp(var(--espacement-20), 5.55vw, var(--espacement-32));
+  }
+  .page-fiche-producteur .entete .logo {
+    gap: clamp(var(--espacement-8), 2.08vw, var(--espacement-12));
+    font-size: clamp(var(--taille-20), 5.55vw, var(--espacement-32));
+  }
+  .page-fiche-producteur .entete .logo img {
+    width: clamp(1.5rem, 7vw, 2.5rem);
+    height: clamp(1.5rem, 7vw, 2.5rem);
+  }
+  .page-fiche-producteur .bouton-menu {
+    width: clamp(3rem, 9vw, 3.25rem);
+    height: clamp(3rem, 9vw, 3.25rem);
+  }
+  .page-fiche-producteur .bouton-menu img {
+    width: clamp(1.5rem, 7.3vw, 2.5rem);
+    height: clamp(1.5rem, 7.3vw, 2.5rem);
+  }
+  .page-fiche-producteur #menu { inset-block-start: var(--hauteur-entete); }
+  .page-fiche-producteur > .page {
+    gap: var(--espacement-20);
+    padding: var(--espacement-16) var(--marge-page) var(--espacement-48);
+  }
+  .page-fiche-producteur .fil-ariane { font-size: var(--taille-14); }
+  .page-fiche-producteur .fil-ariane {
+    display: flex;
+    gap: var(--espacement-8);
+    line-height: 1.45;
+  }
+  .page-fiche-producteur .fil-ariane > span[aria-hidden="true"] { margin-inline: 0; }
+  .page-fiche-producteur .fiche-producteur > .introduction {
+    top: var(--espacement-32);
+    left: var(--espacement-20);
+    right: var(--espacement-20);
+    pointer-events: auto;
+  }
+  .page-fiche-producteur .fiche-producteur > .introduction > p {
+    max-width: 48rem;
+  }
+  .page-fiche-producteur .photo-principale img {
+    height: 34rem;
+    aspect-ratio: auto;
+  }
+  .page-fiche-producteur .photo-principale::after {
+    height: 34rem;
+    aspect-ratio: auto;
+    background: linear-gradient(180deg, rgb(13 13 13 / 76%), rgb(13 13 13 / 12%));
+  }
+  .page-fiche-producteur .photo-principale figcaption {
+    margin-top: var(--espacement-8);
+    font-size: var(--taille-14);
+  }
+  .page-fiche-producteur .infos-pratiques dl { margin-bottom: var(--espacement-16); }
+  .page-fiche-producteur .infos-pratiques { line-height: 1.55; }
+  .page-fiche-producteur .infos-pratiques dd { font-size: var(--taille-16); }
+  .page-fiche-producteur .fiche-producteur > .bouton {
+    min-height: 3rem;
+    padding: var(--espacement-12) var(--espacement-20);
+    font-size: var(--taille-16);
+  }
+  .page-fiche-producteur .infos-pratiques + .bouton { margin-top: 0; }
+  .page-fiche-producteur .fiche-producteur > section:not(.infos-pratiques) {
+    display: block;
+  }
+  .page-fiche-producteur .saisons { font-size: var(--taille-16); }
+  .page-fiche-producteur .saisons li {
+    position: static;
+    display: grid;
+    padding-left: 0;
+  }
+  .page-fiche-producteur .saisons li::before { position: static; }
+  .page-fiche-producteur .fiche-producteur > section > p { font-size: var(--taille-16); }
+  .page-fiche-producteur .galerie { gap: var(--espacement-16); }
+  .page-fiche-producteur .galerie img { aspect-ratio: 4 / 3; }
+  .page-fiche-producteur > .pied {
+    padding-inline: var(--marge-page);
+    font-size: var(--taille-16);
+  }
+  .page-fiche-producteur > .pied .logo { font-size: var(--taille-28); }
+  .page-fiche-producteur > .pied .copyright { font-size: var(--taille-14); }
   .etapes { grid-template-columns: repeat(3, 1fr); gap: var(--espacement-32); }
   .contact-grid { grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.7fr); }
   .decouverte-producteurs.is-expanded .cartes--producteurs {
@@ -974,4 +1504,23 @@ h3 {
     letter-spacing: 0;
   }
   .pied nav ul { flex-direction: row; flex-wrap: wrap; gap: var(--espacement-24); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decouverte-producteurs.is-ready:not(.is-expanded) .cartes--producteurs {
+    scroll-behavior: auto;
+  }
+  #lightbox[open] { animation: none; }
+}
+
+@media (max-width: 18em) {
+  .page-fiche-producteur .fiche-producteur > .introduction {
+    top: 3rem;
+  }
+  .page-fiche-producteur .fiche-producteur > .introduction h1 {
+    font-size: 2.25rem;
+  }
+  .page-fiche-producteur .fiche-producteur > .introduction > p:not(.etiquette) {
+    font-size: var(--taille-14);
+  }
 }
