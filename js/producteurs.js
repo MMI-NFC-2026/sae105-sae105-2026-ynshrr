@@ -24,31 +24,63 @@ if (producteurs.length === 0 || !(libelleTout instanceof HTMLSpanElement)) {
 }
 
 let indexActif = 0;
+let animationDefilement = 0;
 
-function afficherProducteur(index, annoncer = false) {
+function annoncerProducteur(index) {
+  const nom = producteurs[index].querySelector("h2")?.textContent?.trim();
+  if (!nom) {
+    throw new Error("Le nom du producteur affiché est introuvable.");
+  }
+  annonce.textContent = `Producteur ${index + 1} sur ${producteurs.length} : ${nom}`;
+}
+
+function defilerVers(index, annoncer = false) {
+  const indexPrecedent = indexActif;
   indexActif = (index + producteurs.length) % producteurs.length;
-  producteurs.forEach((producteur, indexProducteur) => {
-    producteur.hidden = indexProducteur !== indexActif;
-  });
+  const espacement = Number.parseFloat(getComputedStyle(liste).columnGap) || 0;
+  const largeurPas = liste.clientWidth + espacement;
+  const position = indexActif * largeurPas;
+  const boucle = Math.abs(indexActif - indexPrecedent) > 1;
+
+  if (boucle) {
+    const comportementInline = liste.style.scrollBehavior;
+    liste.style.scrollBehavior = "auto";
+    liste.scrollLeft = position;
+    liste.style.scrollBehavior = comportementInline;
+  } else {
+    const comportement = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    liste.scrollTo({ left: position, behavior: comportement });
+  }
 
   if (annoncer) {
-    const nom = producteurs[indexActif].querySelector("h2")?.textContent?.trim();
-    if (!nom) {
-      throw new Error("Le nom du producteur affiché est introuvable.");
-    }
-    annonce.textContent = `Producteur ${indexActif + 1} sur ${producteurs.length} : ${nom}`;
+    annoncerProducteur(indexActif);
   }
 }
 
-afficherProducteur(indexActif);
 section.classList.add("is-ready");
 
+liste.addEventListener("scroll", () => {
+  cancelAnimationFrame(animationDefilement);
+  animationDefilement = requestAnimationFrame(() => {
+    const espacement = Number.parseFloat(getComputedStyle(liste).columnGap) || 0;
+    const largeurPas = liste.clientWidth + espacement;
+    const index = Math.round(liste.scrollLeft / largeurPas);
+
+    if (index >= 0 && index < producteurs.length && index !== indexActif) {
+      indexActif = index;
+      annoncerProducteur(indexActif);
+    }
+  });
+}, { passive: true });
+
 precedent.addEventListener("click", () => {
-  afficherProducteur(indexActif - 1, true);
+  defilerVers(indexActif - 1, true);
 });
 
 suivant.addEventListener("click", () => {
-  afficherProducteur(indexActif + 1, true);
+  defilerVers(indexActif + 1, true);
 });
 
 tout.addEventListener("click", () => {
@@ -61,12 +93,11 @@ tout.addEventListener("click", () => {
     : "Voir tous les producteurs";
 
   if (afficherTous) {
-    producteurs.forEach((producteur) => {
-      producteur.hidden = false;
-    });
     annonce.textContent = "Les six producteurs sont affichés.";
   } else {
-    afficherProducteur(indexActif);
     annonce.textContent = "Retour au carrousel des producteurs.";
+    requestAnimationFrame(() => {
+      defilerVers(indexActif);
+    });
   }
 });
